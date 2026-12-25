@@ -1,0 +1,261 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #030204;
+    color: white;
+    font-family: 'Orbitron', sans-serif;
+    min-height: 100vh;
+    overflow: hidden;
+}
+
+/* ФОН */
+
+.background {
+    position: fixed;
+    inset: 0;
+
+    background:
+        radial-gradient(
+            ellipse at 50% 70%,
+            rgba(105, 0, 220, 0.4),
+            transparent 55%
+        ),
+        radial-gradient(
+            ellipse at 15% 50%,
+            rgba(70, 0, 120, 0.2),
+            transparent 45%
+        ),
+        #030204;
+
+    z-index: -1;
+}
+
+/* ОСНОВНОЙ БЛОК */
+
+.hero {
+    min-height: 100vh;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    position: relative;
+
+    padding: 30px;
+}
+
+/* ЛОГОТИП */
+
+.brand {
+    font-size: 15px;
+    letter-spacing: 12px;
+    color: #b6b0bd;
+
+    margin-bottom: 15px;
+
+    text-align: center;
+}
+
+/* НАЗВАНИЕ */
+
+h1 {
+    font-size: clamp(40px, 7vw, 95px);
+    font-weight: 900;
+    font-style: italic;
+
+    letter-spacing: -3px;
+
+    text-align: center;
+
+    margin-bottom: 10px;
+
+    text-shadow: 0 0 25px rgba(130, 0, 255, 0.15);
+}
+
+h1 span {
+    color: #8700ff;
+
+    text-shadow:
+        0 0 15px rgba(135, 0, 255, 0.5),
+        0 0 40px rgba(135, 0, 255, 0.3);
+}
+
+/* ПИТБАЙК */
+
+.bike-container {
+    width: 100%;
+    max-width: 1000px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    margin-top: 15px;
+    margin-bottom: 25px;
+}
+
+.bike {
+    width: 120%;
+    max-width: 1100px;
+    height: 560px;
+
+    object-fit: contain;
+
+    transform: translateY(-45px) scale(1.1);
+
+    filter:
+        drop-shadow(0 0 25px rgba(120, 0, 255, 0.3))
+        drop-shadow(0 0 50px rgba(120, 0, 255, 0.15));
+
+    transition: 0.4s ease;
+}
+
+
+.bike:hover {
+    transform: scale(1.02);
+}
+
+/* BUY NOW */
+
+.buy-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 30px;
+
+    width: 300px;
+    padding: 22px 35px;
+
+    border-radius: 50px;
+
+    background: linear-gradient(
+        135deg,
+        #7600ed,
+        #a000ff
+    );
+
+    color: white;
+
+    text-decoration: none;
+
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: 2px;
+
+    box-shadow:
+        0 0 20px rgba(125, 0, 255, 0.5),
+        0 0 45px rgba(125, 0, 255, 0.2);
+
+    transition: all 0.3s ease;
+}
+
+/* НАВЕДЕНИЕ НА КНОПКУ */
+
+.buy-button:hover {
+    transform: scale(1.06);
+
+    box-shadow:
+        0 0 30px rgba(125, 0, 255, 0.7),
+        0 0 60px rgba(125, 0, 255, 0.4);
+}
+
+.buy-button:active {
+    transform: scale(0.98);
+}
+
+/* СТРЕЛКА */
+
+.arrow {
+    font-size: 25px;
+
+    transition: transform 0.3s ease;
+}
+
+.buy-button:hover .arrow {
+    transform: translateX(5px);
+}
+
+/* ИКОНКА СООБЩЕНИЙ */
+
+.message-icon {
+    position: fixed;
+
+    top: 35px;
+    right: 45px;
+
+    width: 50px;
+    height: 50px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: #c58aff;
+
+    border: 1px solid transparent;
+    border-radius: 50%;
+
+    transition: all 0.3s ease;
+
+    z-index: 10;
+}
+
+.message-icon svg {
+    width: 28px;
+    height: 28px;
+}
+
+/* НАВЕДЕНИЕ НА СООБЩЕНИЯ */
+
+.message-icon:hover {
+    border-color: #9500ff;
+
+    background: rgba(130, 0, 255, 0.12);
+
+    box-shadow:
+        0 0 15px rgba(130, 0, 255, 0.3);
+
+    transform: scale(1.08);
+}
+
+/* МОБИЛЬНАЯ ВЕРСИЯ */
+
+@media (max-width: 768px) {
+
+    .hero {
+        padding: 20px;
+    }
+
+    .brand {
+        font-size: 11px;
+        letter-spacing: 6px;
+    }
+
+    h1 {
+        font-size: 42px;
+    }
+
+    .bike {
+        height: 400px;
+    }
+
+    .buy-button {
+        width: 250px;
+        padding: 18px 25px;
+        font-size: 15px;
+    }
+
+    .message-icon {
+        top: 20px;
+        right: 20px;
+    }
+
+}
+ 
+
